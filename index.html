@@ -44,35 +44,28 @@ function dumbBruh(){
 	}
 	return true
 }
-bruhs=0n
+B=0n
 //Modified, cr FishBasketGordo on StackOverflow:https://stackoverflow.com/a/7033705
 tLS='toLocaleString'
 AiA=Array.isArray
 tS='toString'
-function SSIC(str,cS,FCS=null){
+l='length'
+bg='background'
+s='style'
+function SSIC(str,cS,FCS=null){ //ECS=effectiveChunkSize, FCS=firstChunkSize
 	var chunks=[]
 	var chunkIsFirst=true
-	for(i=str.length-1;i>=0;i--){
-		var ECS;//ECS=effectiveChunkSize
-		if((FCS!==null)&&(FCS!==cS)&&chunkIsFirst){//FCS=firstChunkSize
-			ECS=FCS
+	for(i=str[l]-1;i>=0;i--){
+		var ECS;
+		if((FCS!==null)&&(FCS!==cS)&&chunkIsFirst){ ECS=FCS }
+		else{ ECS=cS }
+		if(str[l]<ECS){
+			if(str[l]>0){chunks.push(str)}break
 		}else{
-			ECS=cS
-		}
-		if(str.length<ECS){
-			if(str.length>0){
-				chunks.push(str)
-			}
-			break
-		}
-		else{
 			chunks.push(str.substr(-ECS))
-			str=str.substr(0,str.length-ECS)
-		}
-		chunkIsFirst=false
-	}
-	chunks.reverse()
-	return chunks
+			str=str.substr(0,str[l]-ECS)
+		}chunkIsFirst=false
+	}chunks.reverse();return chunks
 }
 function bigintCommas(bigint,separator=",",cS=3,FCS=null){
 	var wasNeg=(bigint<0n)
@@ -83,30 +76,29 @@ function bigintCommas(bigint,separator=",",cS=3,FCS=null){
 	return string
 }
 function countBruh(){
-bruhs??=0n
-bruhs+=1n
+B??=0n
+B+=1n
 var bd=gebi("bcf");//bruhDisplay
 var bruhCtr=gebi("bruhCount")
 var bruhS=gebi("bruhsPlural")
-if(bruhs===1n){bd.style.removeProperty("display")}
+if(B===1n){bd[s].removeProperty("display")}
 if(bd){
-if(bruhCtr){bruhCtr.st(bigintCommas(bruhs))}
-var sB=bruhs-50n;//not gna -50 all of those
-if(sB===0n){bd.ac("amethyst")
-}else if(sB===50n){bd.ac("silver");bd.rc("amethyst")
-}else if(sB===200n){bd.ac("diamond");bd.rc("silver")
-}else if(sB===450n){bd.ac("gold");bd.rc("diamond")
-}else if(sB===950n){bd.ac("platinum");bd.rc("gold")
-}else if(sB===1950n){bd.ac("sapphire");bd.rc("platinum")
-}else if(sB===2950n){bd.ac("iridium");bd.rc("sapphire")
-}else if(sB===4950n){bd.ac("emerald");bd.rc("iridium")
-}else if(sB===9950n){bd.ac("ruby");bd.rc("emerald")
-}else if(sB===14950n){bd.ac("spinel");bd.rc("ruby")}
-if(bruhS){if(bruhs===1n){
+if(bruhCtr){bruhCtr.st(bigintCommas(B))}
+if(B===50n){bd.ac("amethyst")
+}else if(B===100n){bd.ac("silver");bd.rc("amethyst")
+}else if(B===250n){bd.ac("diamond");bd.rc("silver")
+}else if(B===500n){bd.ac("gold");bd.rc("diamond")
+}else if(B===1000n){bd.ac("platinum");bd.rc("gold")
+}else if(B===2000n){bd.ac("sapphire");bd.rc("platinum")
+}else if(B===3000n){bd.ac("iridium");bd.rc("sapphire")
+}else if(B===5000n){bd.ac("emerald");bd.rc("iridium")
+}else if(B===10000n){bd.ac("ruby");bd.rc("emerald")
+}else if(B===15000n){bd.ac("spinel");bd.rc("ruby")}
+if(bruhS){if(B===1n){
 	bruhS.st("")
-}else if(bruhs===2n){
+}else if(B===2n){
 	bruhS.st("s")
-}}}return bruhs}
+}}}return B}
 function tryJoin(SoA,joiner){
 	if(typeof(SoA)==="string"){return SoA}
 	if(AiA(SoA)){return SoA.join(joiner)}
@@ -118,39 +110,19 @@ M=Math
 k=1000
 function loonaTimeD(formatString=false){return M.floor((new Date().getTime()-LSU)/k)}function ssbe(){return M.floor((new Date().getTime()-BE)/k)}
 function updateTimes(){
-	var tSeconds=gebi("ltsS")
-	var tDays=gebi("ltsD")
-	var tWeeks=gebi("ltsW")
-	var tYears=gebi("ltsY")
-	var tYearsBE=gebi("betsY")
-	var valS=loonaTimeD()
-	var valD=valS/86400
-	var valW=valD/7
-	var valY=valS/31556952
-	var betsY=ssbe()/31556952;
-	valD=M.round(valD*k)/k
-	valW=M.round(valW*k)/k
-	valY=M.round(valY*1e4)/1e4
+	var tSeconds=gebi("ltsS");var tDays=gebi("ltsD");var tWeeks=gebi("ltsW");var tYears=gebi("ltsY");var tYearsBE=gebi("betsY")
+	var valS=loonaTimeD();var valD=valS/86400;var valW=valD/7;var valY=valS/31556952;var betsY=ssbe()/31556952;
+	valD=M.round(valD*k)/k;valW=M.round(valW*k)/k;valY=M.round(valY*1e4)/1e4
 	tBE=M.round(betsY*k)/k; let rndDif=M.round(tBE)-tBE;let almost=rndDif>0&rndDif<=0.201;
-	if(tSeconds){
-		tSeconds.st(valS[tLS]())
-	}
-	if(tDays){
-		tDays.st(valD[tLS]())
-	}
-	if(tWeeks){
-		tWeeks.st(valW[tLS]())
-	}
-	if(tYears){
-		tYears.st(valY[tLS]())
-	}
-	if(tYears){
-		tYearsBE.st((almost?'almost ':'')+M.round(tBE)[tS]()+' years ago')
-	}
+	if(tSeconds){ tSeconds.st(valS[tLS]()) }
+	if(tDays){ tDays.st(valD[tLS]()) }
+	if(tWeeks){ tWeeks.st(valW[tLS]()) }
+	if(tYears){ tYears.st(valY[tLS]()) }
+	if(tYears){ tYearsBE.st((almost?'almost ':'')+M.round(tBE)[tS]()+' years ago') }
 }
 var PHC="#E6E6E6"
 function HCCLGCG(colorArray){
-	var colorCount=colorArray.length
+	var colorCount=colorArray[l]
 	var fup=100/colorCount
 	var ttwp=fup/2000
 	var grSt="linear-gradient(to right,"
@@ -168,31 +140,26 @@ function HCCLGCG(colorArray){
 var nm="number"
 pF=parseFloat
 pI=parseInt
-function CCF(r,e="rgb",a=!1){if(void 0===r)throw new Error("Color is undefined!");var t,o,n,u,l,s=r;if("string"==typeof r)if(/^#?[A-Za-z0-9]{1,8}$/.test(s)){switch(r.startsWith("#")&&(s=s.match(/[A-Za-z0-9]{1,8}/)[0]),s.length){case 0:throw new Error("CCF:Hex input but bytes are missing?");case 1:s=s.repeat(6);break;case 2:s=s[0].repeat(6)+s[1].repeat(2);break;case 3:case 4:s=s.match(/[A-Za-z0-9]/g).map((r=>r.repeat(2))).join("");break;case 5:var g=s.slice(0,3),c=s.slice(3,5);s=g.match(/[A-Za-z0-9]/g).map((r=>r.repeat(2))).join("")+c;case 7:g=s.slice(0,6),c=s.slice(6,7);s=g+c.repeat(2)}r={r:o=(t=s.toLowerCase().match(/[a-z0-9]{2}/g).map((r=>pI(r,16))))[0],g:n=t[1],b:u=t[2]},nm==typeof(l=a?null:t[3]??null)&&(r.a=l)}else t=r.match(/[\d\.]+/g),void 0===t?.map?(console.log(t),t=[255,0,255]):t=t.map((r=>Number(r))),r={r:o=t[0],g:n=t[1],b:u=t[2]},nm==typeof(l=a?null:t[3]??null)&&(r.a=l);else AiA(r)?(r={r:o=(t=r)[0],g:n=t[1],b:u=t[2]},nm==typeof(l=a?null:t[3]??null)&&(r.a=l)):"object"==typeof r&&(o=r.r,n=r.g,u=r.b,l=a?null:r.a??null);switch(null!==l&&(l/=255),e.toLowerCase()){case"rgb":case"rgba":var i;m=o,p=n,v=u,h=nm==typeof l?l:null,i=a||null==h?[m,p,v]:[m,p,v,h];for(var b=0;b<=2;b++)i[b]=M.round(i[b]);return(nm==typeof l?"rgba":"rgb")+`(${i.join(",")})`;case"hex":var m,p,v,h;return m=o,p=n,v=u,h=nm==typeof l?M.round(255*l):null,"#"+(a||null==h?[m,p,v]:[m,p,v,h]).map((r=>M.round(r)[tS](16).padStart(2,"0"))).join("");case"json":return r;case"array":return Object.values(r);default:throw new Error('O must be "rgb", "hex", "json", or "array"')}}function RHC(r){return CCF(r,"rgb")}function ARPCA(r,e=!1){var a=[],t=[],o=[];for(let k=0;k<r.length;k++){var n=CCF(r[k]);n=n.split(",");var u=pF(n[0].substring(4));a.push(u);var l=pF(n[1]);t.push(l);var s=pF(n[2].slice(0,-1));o.push(s)}return RA=M.round(ANA(a)),GA=M.round(ANA(t)),BA=M.round(ANA(o)),e?{r:RA,g:GA,b:BA}:`rgb(${RA},${GA},${BA})`}function ANA(r){return r.reduce(A2N,0)/r.length}function A2N(r,e){return r+e}
+function CCF(r,e="rgb",a=!1){if(void 0===r)throw new Error("Color is undefined!");var t,o,n,u,l,s=r;if("string"==typeof r)if(/^#?[A-Za-z0-9]{1,8}$/.test(s)){switch(r.startsWith("#")&&(s=s.match(/[A-Za-z0-9]{1,8}/)[0]),s[l]){case 0:throw new Error("CCF:Hex input but bytes are missing?");case 1:s=s.repeat(6);break;case 2:s=s[0].repeat(6)+s[1].repeat(2);break;case 3:case 4:s=s.match(/[A-Za-z0-9]/g).map((r=>r.repeat(2))).join("");break;case 5:var g=s.slice(0,3),c=s.slice(3,5);s=g.match(/[A-Za-z0-9]/g).map((r=>r.repeat(2))).join("")+c;case 7:g=s.slice(0,6),c=s.slice(6,7);s=g+c.repeat(2)}r={r:o=(t=s.toLowerCase().match(/[a-z0-9]{2}/g).map((r=>pI(r,16))))[0],g:n=t[1],b:u=t[2]},nm==typeof(l=a?null:t[3]??null)&&(r.a=l)}else t=r.match(/[\d\.]+/g),void 0===t?.map?(console.log(t),t=[255,0,255]):t=t.map((r=>Number(r))),r={r:o=t[0],g:n=t[1],b:u=t[2]},nm==typeof(l=a?null:t[3]??null)&&(r.a=l);else AiA(r)?(r={r:o=(t=r)[0],g:n=t[1],b:u=t[2]},nm==typeof(l=a?null:t[3]??null)&&(r.a=l)):"object"==typeof r&&(o=r.r,n=r.g,u=r.b,l=a?null:r.a??null);switch(null!==l&&(l/=255),e.toLowerCase()){case"rgb":case"rgba":var i;m=o,p=n,v=u,h=nm==typeof l?l:null,i=a||null==h?[m,p,v]:[m,p,v,h];for(var b=0;b<=2;b++)i[b]=M.round(i[b]);return(nm==typeof l?"rgba":"rgb")+`(${i.join(",")})`;case"hex":var m,p,v,h;return m=o,p=n,v=u,h=nm==typeof l?M.round(255*l):null,"#"+(a||null==h?[m,p,v]:[m,p,v,h]).map((r=>M.round(r)[tS](16).padStart(2,"0"))).join("");case"json":return r;case"array":return Object.values(r);default:throw new Error('O must be "rgb", "hex", "json", or "array"')}}function RHC(r){return CCF(r,"rgb")}function ARPCA(r,e=!1){var a=[],t=[],o=[];for(let k=0;k<r[l];k++){var n=CCF(r[k]);n=n.split(",");var u=pF(n[0].substring(4));a.push(u);var l=pF(n[1]);t.push(l);var s=pF(n[2].slice(0,-1));o.push(s)}return RA=M.round(ANA(a)),GA=M.round(ANA(t)),BA=M.round(ANA(o)),e?{r:RA,g:GA,b:BA}:`rgb(${RA},${GA},${BA})`}function ANA(r){return r.reduce(A2N,0)/r[l]}function A2N(r,e){return r+e}
 //Color code over
 var S={//simpleColors
-R:"400"/*Red*/,Gn:"030"/*Grn*/,Gy:"222"/*Gry*/,S:"333"/*Slv*/,W:"444"/*Wht*/,C:"044"/*Cyn*/,Bl:"004"/*Blu*/,LB:"234"/*LgtBl*/,A:"034"/*Aqu*/,Y:"440"/*Ylw*/,Pp:"204"/*Ppl*/,Bk:"000"/*Blk*/,O:"420"/*Org*/,Br:"210"/*Brn*/,L:"140"/*Lme*/,M:"404"/*Mgt*/}
-for(var key in S){
-	var code=S[key]
-	code=code.split("").map(x=>(M.min(255,M.max(0,(pI(x*64)-1)))[tS](16)).padStart(2,"0"))
-	S[key]=`#${code.join("")}`
-}
+R:"400",Gn:"030",Gy:"222",S:"333",W:"444",C:"044",Bl:"004",LB:"234"/*LgtBl*/,A:"034",Y:"440",Pp:"204",Bk:"000",O:"420",Br:"210",L:"140",M:"404"}
+for(var key in S){S[key]='#'+S[key].split("").map(x=>(M.min(255,M.max(0,(pI(x*64)-1)))[tS](16)).padStart(2,"0")).join("")}
 S.Pk="#FF9FFF"
 missingTexture=[S.Bk,S.M,S.Bk,S.M,S.Bk,S.M,S.Bk,S.M]
-var H={P:"#b384ff",Y:"#ffd900",B:"#0095d9",PB:"#49bdf0",SP:"#ffc0cb",EG:"#00a474",V:"#5a4498",O:"#ffa500",PG:"#b4ddc0",R:"#e60033",G:"#3eb370",T:"#40e0d0",SB:"#a0d8ef",NC:"#caff00"}//hinataColors
+var H={P:"#b384ff",Y:"#ffd900",B:"#0095d9",PB:"#49bdf0",SP:"#ffc0cb",EG:"#00a474",V:"#5a4498",O:"#ffa500",PG:"#b4ddc0",R:"#e60033",G:"#3eb370",T:"#40e0d0",SB:"#a0d8ef",NC:"#caff00"}//hinata*Colors
 var G={//groupShort
-	id:"i-dle",tn:"2NE1",ae:"aespa",al:"ALICE",ak:"Apink",ap:"APRIL",at:"ARTMS",bb:"BIGBANG",bl:"Billlie",bn:"BINI",bp:"BlackPink",cb:"Cherry Bullet",cg:"cignature",cl:"CLC",cs:"CSR",da:"DIA",dc:"Dreamcatcher",dn:"DreamNote",eg:"Everglow",ex:"EXID",fx:"f(x)",fv:"f5ve",fl:"Floria",fr:"fromis_9",gf:"GFriend",gg:"Girls' Generation",gw:"GWSN",ht:"HashTag",hz:"Hinatazaka46",il:"ILLIT",iu:"I.MET.U",it:"ITZY",iv:"IVE",io:"IZ*ONE",ix:"IXFORM",iz:"izna",kp:"Kep1er",lt:"Latency",ls:"Le Sserafim",ln:"LOONA",lb:"Loossemble",mi:"MADEIN",mm:"Mamamoo",ma:"Miss A",mo:"Momoland",na:"Nature",nc:"NCT",nd:"NCT Dream",ng:"NCT DoJaeJung",nj:"NewJeans",nm:"NMIXX",no:"NCT 127",nu:"NCT U",nw:"NCT Wish",og:"Oh My Girl",pf:"Pink Fantasy",px:"Pixy",rv:"Red Velvet",rs:"Rescene",rp:"Rocket Punch",sd:"Saturday",st:"STAYC",sv:"Seventeen",ts:"tripleS",tw:"TWICE",tt:"TXT",un:"UNIS",vv:"VIVIZ",we:"Weeekly",wm:"Weki Meki",wj:"WJSN",wg:"Wonder Girls",wa:"woo!ah!",wv:"WayV",td:"TDYA"
-}
+	id:"i-dle",tn:"2NE1",ae:"aespa",al:"ALICE",ak:"Apink",ap:"APRIL",at:"ARTMS",bb:"BIGBANG",bl:"Billlie",bn:"BINI",bp:"BlackPink",cb:"Cherry Bullet",cg:"cignature",cl:"CLC",cs:"CSR",da:"DIA",dc:"Dreamcatcher",dn:"DreamNote",eg:"Everglow",ex:"EXID",fx:"f(x)",fv:"f5ve",fl:"Floria",fr:"fromis_9",gf:"GFriend",gg:"Girls' Generation",gw:"GWSN",ht:"HashTag",hz:"Hinatazaka46",il:"ILLIT",iu:"I.MET.U",it:"ITZY",iv:"IVE",io:"IZ*ONE",ix:"IXFORM",iz:"izna",kp:"Kep1er",lt:"Latency",ls:"Le Sserafim",ln:"LOONA",lb:"Loossemble",mi:"MADEIN",mm:"Mamamoo",ma:"Miss A",mo:"Momoland",na:"Nature",nc:"NCT",nd:"NCT Dream",ng:"NCT DoJaeJung",nj:"NewJeans",nm:"NMIXX",no:"NCT 127",nu:"NCT U",nw:"NCT Wish",og:"Oh My Girl",pf:"Pink Fantasy",px:"Pixy",rv:"Red Velvet",rs:"Rescene",rp:"Rocket Punch",sd:"Saturday",st:"STAYC",sv:"Seventeen",ts:"tripleS",tw:"TWICE",tt:"TXT",un:"UNIS",vv:"VIVIZ",we:"Weeekly",wm:"Weki Meki",wj:"WJSN",wg:"Wonder Girls",wa:"woo!ah!",wv:"WayV",td:"TDYA"}
 d=document
 p='prototype'
 gebi=function(i){return d.getElementById(i)}
 ce=function(t){return d.createElement(t)}
 ctn=function(t){return d.createTextNode(t)}
 hp=HTMLElement[p]
-hp.st=function(text){this.textContent=text;return this}
-hp.apc=function(node){return this.appendChild(node)}
-hp.ac=function(...classes){this.classList.add(...classes);return this}
-hp.rc=function(...classes){this.classList.remove(...classes);return this}
+hp.st=function(t){this.textContent=t;return this}
+hp.apc=function(n){return this.appendChild(n)}
+hp.ac=function(...cls){this.classList.add(...cls);return this}
+hp.rc=function(...cls){this.classList.remove(...cls);return this}
 nbsp=String.fromCharCode(0xa0)
 sp=String[p]
 sp.r=sp.replace
@@ -241,7 +208,7 @@ ID={//idolBdData
 "62":{e:"Luda",c:"#ffdc00",g:G.wj,y:17},
 "72":[{e:"Sunn",c:"#ffadad",g:G.cg,y:20},{e:"Watanabe Rina",c:[H.P,H.SP],g:G.hz,y:29}],
 "92":[{e:"Yooyeon",c:"#db0c74",g:G.ts,y:21},{e:G.vv,c:[S.Pp,S.Bl,S.R],i:T,y:42},{e:"Johnny",g:[G.nc,G.no],c:"#99cccc",y:15}],
-"A2":[{e:K+"Lip",c:"#ea0201",g:[G.ln,G.at],y:19},{e:"Sooyoung",c:"#ff5ccd",g:G.gg,y:10},{e:"Son Naeun",c:"#c4b36b",g:G.ak,y:14},{e:"Seulgi",c:"#fffb00",g:G.rv,y:14},{e:G.wg,c:"#ad2a70",i:T,y:27}],
+"A2":[{e:K+"Lip",c:"#ed0202",g:[G.ln,G.at],y:19},{e:"Sooyoung",c:"#ff5ccd",g:G.gg,y:10},{e:"Son Naeun",c:"#c4b36b",g:G.ak,y:14},{e:"Seulgi",c:"#fffb00",g:G.rv,y:14},{e:G.wg,c:"#ad2a70",i:T,y:27}],
 "B2":[{e:"Rose'",c:"#005eff",g:G.bp,y:17},{e:"Wooyeon",c:"#78fc4c",g:G.wa,y:23},{e:"Dino",g:G.sv,y:19}],//The font I'm using here sadly does not support accents (é)
 "C2":{e:G.it,c:S.M,i:T,y:39},
 "D2":[{e:"Jiyeon",c:"#ffab62",g:G.ts,y:24},{e:G.ts,c:S.Bk,i:T,y:43},{e:"Chohee",c:"#ff2d2d",g:G.sd,y:21}],
@@ -295,7 +262,7 @@ ID={//idolBdData
 "E4":{e:"Yoon",c:"#32cd32",g:G.st,y:24},
 "F4":{e:"Namjoo",c:"#cb6cb0",g:G.ak,y:15},
 "G4":[{e:"Jinni",c:"#c9f",g:G.nm,y:24},{e:"Seokyoung",c:"#c73aff",g:G.gw,y:19}],
-"H4":[{e:"Jiheon",c:"#f9ea4d",g:G.fr,y:23},{e:"Wheein",c:"#fbfbfb",g:G.mm,y:15},{e:"Ryujin",c:"#af00ff",g:G.it,y:21},{e:"Lena",c:"#ff9cda",g:G.gw,y:22},{e:G.ng,c:H.NC,y:43},{e:Y+"Jin-hee",y:-9,n:T}], //that birthday was such a pain in the d*** to find https://www.youtube.com/post/UgkxqaU5QqU7BWOq1wTzlx-ShDtiCTTtgVn6 and i forgot where i found the year from
+"H4":[{e:"Jiheon",c:"#f9ea4d",g:G.fr,y:23},{e:"Wheein",c:"#fbfbfb",g:G.mm,y:15},{e:"Ryujin",c:"#af00ff",g:G.it,y:21},{e:"Lena",c:"#ff9cda",g:G.gw,y:22},{e:G.ng,c:H.NC,y:43},{e:Y+"Jin-hee",n:T}], //that birthday was such a pain in the d*** to find https://www.youtube.com/post/UgkxqaU5QqU7BWOq1wTzlx-ShDtiCTTtgVn6 and i forgot where i found the year from
 "I4":[{e:"Jessica",c:"#d10056",g:G.gg,y:9},{e:"Elisia",c:"#c26400",g:G.un,y:29},{e:"Ryu Sarang",c:"#f7e58a",g:G.iz,y:27}],
 "J4":{e:G.ak,c:"#e889b1",i:T,y:31},
 "K4":{e:"Ji Suyeon",c:"#987654",g:G.wm,y:17},
@@ -391,8 +358,8 @@ ID={//idolBdData
 "E8":[{e:K+"Sohee",c:"#ff9932",g:G.rp,y:23},{e:"Hueningkai",c:S.Gn,g:G.tt,y:22}],
 "F8":{e:"Kishi Honoka",g:G.hz,y:24},
 "G8":{e:"Miyuu",c:"#aea2ea",g:G.fv,y:16},
-"I8":[{e:"HaSeul",c:"#00bf00",g:[G.ln,G.at],y:17},{e:"Eunji",c:"#e6ab47",g:G.ak,y:13},{e:"JooE",c:"#87cefa",g:G.mo,y:19},{e:"G-Dragon",g:G.bb,c:"#c06",y:8}],
-"J8":[{e:G.ln,c:["#ff008f","#ffea00","#00bf00","#f46f1f","#ffa2d2","#ea0201","#1487ec","#962cc4","#800040","#ffbf7f","#30e192","#8f8f8f"],boO:S.W,i:T,y:38},{e:"Bona",c:"#ff0090",g:G.wj,y:15},{e:"Yerin",c:"#b45eff",g:G.gf,y:16},{e:"Umji",c:["#00ff2e",S.R],g:[G.gf,G.vv],y:18},{e:"Gehlee",c:"#c2004e",g:G.un,y:27},{e:G.bb,c:S.Y,i:T,y:26},{e:"May (Lee Yebin)",c:"#f0b975",g:G.rs,y:28}],
+"I8":[{e:"HaSeul",c:"#0dbf00",g:[G.ln,G.at],y:17},{e:"Eunji",c:"#e6ab47",g:G.ak,y:13},{e:"JooE",c:"#87cefa",g:G.mo,y:19},{e:"G-Dragon",g:G.bb,c:"#c06",y:8}],
+"J8":[{e:G.ln,c:["#ff006f","#ffea00","#0dbf00","#f2771f","#ffa2d2","#ed0202","#1487ec","#962cc4","#800040","#ffaf5f","#30e192","#9e9e9e"],boO:S.W,i:T,y:38},{e:"Bona",c:"#ff0090",g:G.wj,y:15},{e:"Yerin",c:"#b45eff",g:G.gf,y:16},{e:"Umji",c:["#00ff2e",S.R],g:[G.gf,G.vv],y:18},{e:"Gehlee",c:"#c2004e",g:G.un,y:27},{e:G.bb,c:S.Y,i:T,y:26},{e:"May (Lee Yebin)",c:"#f0b975",g:G.rs,y:28}],
 "L8":{e:"SeeA",c:S.Pp,g:G.pf,y:13},
 "M8":[{e:"Yeseo",c:"#a2cffe",g:[G.kp,G.mi],y:25},{e:"Somin",c:"#99e6b3",g:G.ap,y:16}],
 "N8":[{e:"Seo Hyerin",c:"#6bd402",g:G.ex,y:13},{e:"Higashimura Mei",c:H.SP,g:G.hz,y:18}],
@@ -437,8 +404,8 @@ ID={//idolBdData
 "DA":[{e:G.ht,c:S.R,i:T,y:37},{e:"HanByeol",c:"#ffee56",g:G.dn,y:23},{e:"Nakyoung",c:"#6599a4",g:G.ts,y:22},{e:"Sohyun",c:"#1423b4",g:G.ts,y:22}],
 "FA":[{e:"Yeonje",c:"#ffe303",g:G.al,y:19},{e:"Mei Qi",c:"#f90",g:G.wj,y:18},{e:"Sunha",c:"#00a0c4",g:G.sd,y:19},{e:Y+"Jong-shin",y:-11}],
 "HA":[{e:"Lily",c:"#9cf",g:G.nm,y:22},{e:"Anne",c:"#e01458",g:G.gw,y:20}],
-"JA":{e:"HeeJin",c:"#ff008f",g:[G.ln,G.at],y:20},
-"KA":[{e:"Chuu",c:"#ffbf7f",g:G.ln,y:19},{e:G.tw,c:["#f8c596","#fc5d9d"],i:T,y:35}],
+"JA":{e:"HeeJin",c:"#ff006f",g:[G.ln,G.at],y:20},
+"KA":[{e:"Chuu",c:"#ffaf5f",g:G.ln,y:19},{e:G.tw,c:["#f8c596","#fc5d9d"],i:T,y:35}],
 "MA":{e:"Jo Yuri",c:"#f3aa51",g:G.io,y:21},
 "NA":[{e:"Minnie",c:"#9bcbeb",g:G.id,y:17},{e:"Ningning",c:"#ee172b",g:G.ae,y:22}],
 "OA":[{e:L+"Jiwoo",c:"#fff801",g:G.ts,y:25},{e:G.pf,c:"#ff6689",i:T,y:38},{e:"Krystal",c:S.Y,g:G.fx,y:14}],
@@ -457,9 +424,9 @@ ID={//idolBdData
 "8B":[{e:K+"Chaewon (from Gongju)",c:"#ffff7a",g:G.ap,y:17},{e:"Ga-eun",g:G.mi,y:25},{e:"Mikha",c:"#dd3628",g:G.bn,y:23}],
 "9B":{e:"Momo",c:"#f8cfd7",g:G.tw,y:16},
 "AB":[{e:G.bl,c:["#94b4e5","#c5b4e1"],i:T,y:41},{e:"Hong Eunchae",c:S.R,g:G.ls,y:26},{e:G.mo,i:T,y:36},{e:"Iguchi Mao",c:[H.R,H.O],g:G.hz,y:15}],
-"BB":[{e:"YeoJin",c:"#f46f1f",g:[G.ln,G.lb],y:22},{e:"Yeseul",c:"#f0b",g:G.fl,y:20},{e:"Haeryung",c:"#cc6",g:G.ex,y:14}],
+"BB":[{e:"YeoJin",c:"#f2771f",g:[G.ln,G.lb],y:22},{e:"Yeseul",c:"#f0b",g:G.fl,y:20},{e:"Haeryung",c:"#cc6",g:G.ex,y:14}],
 "CB":[{e:"Xiaoting",c:"#c38ec7",g:G.kp,y:19},{e:"Dara",c:"#f48769",g:G.tn,y:4},{e:G.st,c:S.Bk,i:T,y:40},{e:"Yoojung",c:"#20b2aa",g:G.wm,y:19}],
-"DB":[{e:"Hyeju",c:"#8f8f8f",g:[G.ln,G.lb],y:21},{e:"Hanna",c:missingTexture,txO:S.M,boO:S.M,g:G.fl,y:20}],
+"DB":[{e:"Hyeju",c:"#9e9e9e",g:[G.ln,G.lb],y:21},{e:"Hanna",c:missingTexture,txO:S.M,boO:S.M,g:G.fl,y:20}],
 "EB":{e:"Koko",c:"#ffd69e",g:G.iz,y:26},
 "FB":{e:"HyunJin",c:"#ffea00",g:[G.ln,G.lb,G.lt,G.td],y:20},
 "GB":[{e:"May (Hirokawa Mao)",c:"#fc5050",g:G.cb,y:24},{e:"Garam",c:["#9f9fff","#ffbfff"],g:G.ls,y:25}],//Garam: https://redd.it/1evm5if
@@ -501,19 +468,18 @@ ID={//idolBdData
 "VC":[{e:K+"Sohee",c:"#f66eba",g:G.al,y:19},{e:"Miyachi Sumire",c:[H.V,H.R],g:G.hz,y:25}]
 };
 function getGroupsInID(){return Array.from(new Set(Object.values(ID).flat().map(o=>o.g??o.e).flat()))}
-var sh="sulli-hara";var shs="body.sulli-hara .vivi,body.sulli-hara a.vivi:visited{color:#ee5fcf;}@keyframes loonaonethird{00.00%{color:#FF007F;}12.50%{color:#FF007F;}25.00%{color:#FF0;}37.50%{color:#FF0;}50.00%{color:#00BF00;}62.50%{color:#00BF00;}68.75%{color:#A99;}75.00%{color:#EE5FCF;}87.50%{color:#EE5FCF;}100.0%{color:#FF007F;}}";R={
+var sh="sulli-hara";var shs="body.sulli-hara .vivi,body.sulli-hara a.vivi:visited{color:#ee5fcf;}@keyframes loonaonethird{00.00%{color:#FF007F;}12.50%{color:#FF007F;}25.00%{color:#FF0;}37.50%{color:#FF0;}50.00%{color:#0dbf00;}62.50%{color:#0dbf00;}68.75%{color:#A99;}75.00%{color:#EE5FCF;}87.50%{color:#EE5FCF;}100.0%{color:#FF007F;}}";R={
 "19-4":{e:"Moonbin",cn:"moonbin"},
 "18-12":{e:"Jonghyun",cn:"jonghyun",s:"body.jonghyun .jinsoul,body.jonghyun a.jinsoul:visited{color:#337fff;}@keyframes loonaoddeyecircle{00.00%{color:#F22;}16.66%{color:#F22;}33.33%{color:#337fff;}50.00%{color:#337fff;}66.67%{color:#C027D0;}83.33%{color:#C027D0;}100.0%{color:#FF2222;}}"},
 "14-10":{e:"Sulli",cn:sh,s:shs},
-"24-11":{e:"Goo Hara",cn:sh,s:shs}
-}
+"24-11":{e:"Goo Hara",cn:sh,s:shs}}
 var idolSorter=function(dataA,dataB){var canCmpr=(typeof(dataA.y)==="number")&&(typeof(dataB.y)==="number");var sortY=false;if(canCmpr){if(dataA.y>dataB.y){sortY=true;return 1}else if(dataA.y<dataB.y){sortY=true;return-1}}if(!sortY){if(dataA.e>dataB.e){return 1}else if(dataA.e<dataB.e){return-1}else{return 0}}}
 for(var date in ID){if(!(AiA(ID[date]))){ID[date]=[ID[date]]}else{ID[date].sort(idolSorter)}}
 for(var date in R){if(!(AiA(R[date]))){R[date]=[R[date]]}else{R[date].sort(idolSorter)}}
 for(var date in ID){
 	var D=ID[date]
 	var nd=date.split("").map(x=>pI(x,36)[tS](10)).join("-");ID[nd]=[...ID[date]];D=ID[nd];delete ID[date];ID[nd]=D;
-	for(var i=0;i<D.length;i++){
+	for(var i=0;i<D[l];i++){
 		var entry=D[i]
 		if(entry){
 			if(typeof(entry.y)==="number"){ID[nd][i].y+=1980}
@@ -531,19 +497,15 @@ var wds="Sun Mon Tues Wednes Thurs Fri Satur".split(" ").map(x=>x+"day")
 var cwd=wds[wd]
 FD=uP.get("FD")
 if(FD!==null){
-	if(typeof(FD)==="string"&&FD.trim().length==0){
-		FD=null
+	if(typeof(FD)==="string"&&FD.trim().length==0){FD=null
 	}else{
 		var parsedFD=pI(FD)
-		if(isNaN(FD)===false){
-			FD=new Date(parsedFD)
+		if(isNaN(FD)===false){FD=new Date(parsedFD)
 		}else{
 			if((FD.match(/\d/g)??[]).length>=2){
 				FD=FD.match(/[0-9]+/g)
-				if(!FD){
-					FD=null
-				}else if(FD?.length===0){
-					FD=null
+				if(!FD){FD=null
+				}else if(FD?.length===0){FD=null
 				}else if(FD){
 					FD=FD.map(x=> pI(x)[tS]().padStart(2,"0"));//normalize
 					var fakeY=FD[2]??null
@@ -552,9 +514,7 @@ if(FD!==null){
 					FD=new Date(`${fakeY??curYear}-${FD}T${c8601}`)
 					if(isNaN(FD.getTime())){FD=null}
 				}
-			}else{
-				FD=null
-			}
+			}else{FD=null}
 		}
 	}
 }
@@ -563,42 +523,25 @@ function getLuminance(R,G,B){return (0.2126*R+0.7152*G+0.0722*B)}
 function eop(number){
 	if(typeof(number)!=="number"){
 		if(typeof(number)==="string"&&!(isNaN(pF(number)))){
-			number=pF(number)
-		}else{
-			return "th"
-		}
-	}
-	number=M.abs(number)
-	var ones=number%10
-	if([11,12,13].includes(number%100)){
-		return "th"
-	}
+		number=pF(number)}else{return "th"}}
+	number=M.abs(number);var ones=number%10
+	if([11,12,13].includes(number%100)){return "th"}
 	switch(ones){
-		case 1:
-			return "st"
-		case 2:
-			return "nd"
-		case 3:
-			return "rd"
-		default:
-			return "th"
-	}
+	case 1:return "st"
+	case 2:return "nd"
+	case 3:return "rd"
+	default:return "th"}
 }
-eventPreps={
-	"birthday":"to",
-	"anniversary":"of",
-	"debut":"of",
-	"birth":"of"
-}
+eventPreps={"birthday":"to","anniversary":"of","debut":"of","birth":"of"}
 window.onload=function(){
 var dT=gebi("dateText");
 dT.st(`${cwd}, ${cD[tLS]()}${nbsp} (KST ${ksts})`)
-var marquee=gebi("headerMarquee")
+var mq=gebi("headerMarquee")
 /*loona stan length updater interval*/
 loonaInterval=setInterval(updateTimes, 100)
 if((dm()=="16-6")||(dm(1)=="16-6")){
-	marquee.childNodes[0].before(ctn("(Happy Loona Independence Day) "))
-	marquee.style.fontSize="120%"
+	mq.childNodes[0].before(ctn("(Happy Loona Independence Day) "))
+	mq[s].fontSize="120%"
 }
 /*handle birthdays*/
 var BD=[]
@@ -608,8 +551,8 @@ var local=ID[dm()]??[]
 local.forEach(function(x){x.dm??="local";if(x.dm=="kst"){x.dm="both"}})
 var kst=ID[dm(1)]??[]
 kst.forEach(function(x){x.dm??="kst";if(x.dm=="local"){x.dm="both"}})
-if(local.length>0){BD=BD.concat(local)}
-if(kst.length>0){BD=BD.concat(kst)}
+if(local[l]>0){BD=BD.concat(local)}
+if(kst[l]>0){BD=BD.concat(kst)}
 var IAY=false
 if((uP.get("FD")??"").match(/^\*\-?\d*$/)){
 	if(uP.get("FD")=="*"){
@@ -628,17 +571,14 @@ BD=Array.from(new Set(BD)).filter(x=>(isNaN(x.y)||x.y<=(fakeY??curYear)))
 var yBd=false
 var yAn=false
 if(BD){
-	for(var j=0;j<BD.length;j++){
+	for(var j=0;j<BD[l];j++){
 		var D=BD[j]
-		if(D.i){
-			yAn=true
-		}else{
-			yBd=true
-		}
+		if(D.i){yAn=true
+		}else{yBd=true}
 		if(yAn&&yBd){break}
 	}
 }
-if(BD.length>0){
+if(BD[l]>0){
 	var btx=ce("span")
 	btx.ac("birthdays")
 	var label=[]
@@ -691,25 +631,25 @@ if(BD.length>0){
 		var preposition=eventPreps[typeName]
 		if(age<0){continue}
 		if(AiA(col)){
-			cnSP.style["background"]=HCCLGCG(col)
+			cnSP[s][bg]=HCCLGCG(col)
 		}else{
-			cnSP.style["background-color"]=col//the bg, because name in red is a no-no in korea
+			cnSP[s][bg]=col//the bg, because name in red is a no-no in korea
 		}
 		if(AiA(col)){
-			cnSP.style.color="white"
+			cnSP[s].color="white"
 			cnSP.ac("black-outline")
 		}else{
 			if(bgLum>159){
-				cnSP.style.color="#000"
+				cnSP[s].color="#000"
 			}else if(bgLum>140){
-				cnSP.style.color="white"
+				cnSP[s].color="white"
 				cnSP.ac("black-outline")
 			}else{
-				cnSP.style.color="white"
+				cnSP[s].color="white"
 			}
 		}
-		if(D.txO){cnSP.style.color=D.txO}
-		if(D.boO){cnSP.style["border-color"]=D.boO}
+		if(D.txO){cnSP[s].color=D.txO}
+		if(D.boO){cnSP[s]["border-color"]=D.boO}
 		if((age!==null)&&age!==0){
 			resultText+=`${age[tLS]()}${eop(age)}`
 		}
@@ -741,9 +681,9 @@ if(BD.length>0){
 		btx.apc(cnSP)
 		if(age<0){continue}
 		eventsListed++
-		var joiner=BD.length==2?" ":", "
-		if(ibd_cdI<BD.length-1){
-			btx.apc(ctn(ibd_cdI==BD.length-2?joiner+"and ":joiner))
+		var joiner=BD[l]==2?" ":", "
+		if(ibd_cdI<BD[l]-1){
+			btx.apc(ctn(ibd_cdI==BD[l]-2?joiner+"and ":joiner))
 		}
 	}
 	if(eventsListed>0){
@@ -764,14 +704,15 @@ body{line-height:110%;}
 .aa{top:-0.25em;}
 .ab{top:0.25em;left:-0.85em;width:0px;overflow:visible;}
 :root{--g7oc:#0029c4;--g8oc:#00cf003f;--shp:#faf;}
-body.moonbin{background-color:#300436;}
-body.jonghyun{background-color:#000436;}
+body.moonbin{background:#300436;}
+body.jonghyun{background:#000436;}
 body.sulli-hara{color:var(--shp);}
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
 @keyframes shrink-fade-out{0%{font-size:100%;opacity:1;display:inline;line-height;110%;}70%{font-size:0%;opacity:0;display:inline;line-height;110%;}100%{display:none;line-height;110%;}}
 @keyframes fade-in-50{from{opacity:0}to{opacity:0.5}}
-.black-outline{text-shadow:0px -1px 1px #000,1px -1px 1px #000,1px 0px 1px #000,1px 1px 1px #000,0px 1px 1px #000,-1px 1px 1px #000,-1px 0px 1px #000,-1px -1px 1px #000}
-.white-outline{text-shadow:0px -1px 1px #fff,1px -1px 1px #fff,1px 0px 1px #fff,1px 1px 1px #fff,0px 1px 1px #fff,-1px 1px 1px #fff,-1px 0px 1px #fff,-1px -1px 1px #fff}
+.black-outline{--c:#000}
+.white-outline{--c:#fff}
+.black-outline,.white-outline{text-shadow:0px -1px 1px var(--c),1px -1px 1px var(--c),1px 0px 1px var(--c),1px 1px 1px var(--c),0px 1px 1px var(--c),-1px 1px 1px var(--c),-1px 0px 1px var(--c),-1px -1px 1px var(--c)}
 @keyframes blink{0%{opacity:0}49.9999%{opacity:0}50.0001%{opacity:1}100%{opacity:1}}
 .blink{animation:blink 1s linear 0s infinite normal none;}
 @media(prefers-reduced-motion){
@@ -780,8 +721,7 @@ body.sulli-hara{color:var(--shp);}
 .hoverTest:hover{opacity:1; animation: unset !important}
 body p#opening:has(span.hoverTest:hover) span#fakeParen {display:none; animation: unset !important;}
 span.hoverTest:not(:hover) #realParen {display:none}
-span.hoverTest:hover #realParen {display:inline
-}
+span.hoverTest:hover #realParen {display:inline}
 .bd-idol{padding:1px 2px 1px 2px;border:1px solid #ccc;}
 .blink{animation:blink 4s linear 0s infinite normalnone;}}
 .groupParen{font-size:90%;}
@@ -793,28 +733,27 @@ span.hoverTest:hover #realParen {display:inline;}
 .bd-idol{padding:1px 2px 1px 2px;border:1px solid #ccc;}
 #birthdays,#biases{line-height:125%;}
 #headerMarquee{overflow:visible;line-height:100%;}
-#entities .e2{color:#7fcfff;}
-#entities .e3{color:#afff3f;}
-#entities .e4{color:#bf9fff;}
-#entities .e5{color:#dfbf8f;}
-#entities .e6{color:#777;}
-#entities .e7{color:#27d1c8;text-shadow:0px -1px 1px var(--g7oc),1px -1px 1px var(--g7oc),1px 0px 1px var(--g7oc),1px 1px 1px var(--g7oc),0px 1px 1px var(--g7oc),-1px 1px 1px var(--g7oc),-1px 0px 1px var(--g7oc),-1px -1px 1px var(--g7oc)}
-#entities .e8{color:#c8d147;text-shadow:0px -1px 1px var(--g8oc),1px -1px 1px var(--g8oc),1px 0px 1px var(--g8oc),1px 1px 1px var(--g8oc),0px 1px 1px var(--g8oc),-1px 1px 1px var(--g8oc),-1px 0px 1px var(--g8oc),-1px -1px 1px var(--g8oc)}
-#entities .e9{color:#967b14;}
-#entities .e10{color:#a69b64;}
-#entities .e11{color:#81a398;}
-#entities .eC,.white{color:#fff;}
+#ents .e2{color:#7fcfff;}
+#ents .e3{color:#afff3f;}
+#ents .e4{color:#bf9fff;}
+#ents .e5{color:#dfbf8f;}
+#ents .e6{color:#777;}
+#ents .e7{color:#27d1c8;text-shadow:0px -1px 1px var(--g7oc),1px -1px 1px var(--g7oc),1px 0px 1px var(--g7oc),1px 1px 1px var(--g7oc),0px 1px 1px var(--g7oc),-1px 1px 1px var(--g7oc),-1px 0px 1px var(--g7oc),-1px -1px 1px var(--g7oc)}
+#ents .e8{color:#c8d147;text-shadow:0px -1px 1px var(--g8oc),1px -1px 1px var(--g8oc),1px 0px 1px var(--g8oc),1px 1px 1px var(--g8oc),0px 1px 1px var(--g8oc),-1px 1px 1px var(--g8oc),-1px 0px 1px var(--g8oc),-1px -1px 1px var(--g8oc)}
+#ents .e9{color:#967b14;}
+#ents .e10{color:#a69b64;}
+#ents .e11{color:#81a398;}
+#ents .eC,.white{color:#fff;}
 *[red],.warning{color:red;}
 .el.warning{color:#ff7f7f;}
-p.warning,div.warning,li.warning{background-color:#FF00007F;color:#FFBFBF;border:1px solid red;padding:1px;}
-p.high-advisory,div.high-advisory,li.high-advisory{background-color:#FF7F007F;color:#FFDFBF;border:1px solid orange;padding:1px;}
-p.advisory,div.advisory,li.advisory{background-color:#FFFF003F;color:#FFFFBF;border:1px solid yellow;padding:1px;}
+p.warning,div.warning,li.warning{background:#FF00007F;color:#FFBFBF;border:1px solid red;padding:1px;}
+p.high-advisory,div.high-advisory,li.high-advisory{background:#FF7F007F;color:#FFDFBF;border:1px solid orange;padding:1px;}
+p.advisory,div.advisory,li.advisory{background:#FFFF003F;color:#FFFFBF;border:1px solid yellow;padding:1px;}
 .high-warning{color:#ff3f43;text-shadow:0px -1px 1px #4F3F009F,1px -1px 1px #4F3F009F,1px 0px 1px #4F3F009F,1px 1px 1px #4F3F009F,0px 1px 1px #4F3F009F,-1px 1px 1px #4F3F009F,-1px 0px 1px #4F3F009F,-1px -1px 1px #4F3F009F,0px -2px 2px #4F3F009F,2px -2px 2px #4F3F009F,2px 0px 2px #4F3F009F,2px 2px 2px #4F3F009F,0px 2px 2px #4F3F009F,-2px 2px 2px #4F3F009F,-2px 0px 2px #4F3F009F,-2px -2px 2px #4F3F009F;}
-p.high-warning,div.high-warning,li.high-warning{background-color:#7F0000AF;color:#FFFF00;border:1px solid red;padding:1px;text-shadow:0px -1px 1px #FF0000,1px -1px 1px #FF0000,1px 0px 1px #FF0000,1px 1px 1px #FF0000,0px 1px 1px #FF0000,-1px 1px 1px #FF0000,-1px 0px 1px #FF0000,-1px -1px 1px #FF0000;font-size:110%;letter-spacing:0.5px;}
+p.high-warning,div.high-warning,li.high-warning{background:#7F0000AF;color:#FFFF00;border:1px solid red;padding:1px;text-shadow:0px -1px 1px #FF0000,1px -1px 1px #FF0000,1px 0px 1px #FF0000,1px 1px 1px #FF0000,0px 1px 1px #FF0000,-1px 1px 1px #FF0000,-1px 0px 1px #FF0000,-1px -1px 1px #FF0000;font-size:110%;letter-spacing:0.5px;}
 p.high-warning a,div.high-warning a,li.high-warning a,p.high-warning a:visited,div.high-warning a:visited,li.high-warning a:visited{color:#fff;}
-p.notice,div.notice,li.notice{background-color:#00182f;color:white;border:1px solid #007fff;padding:1px;}
-
-#entities.warning{color:#ff7f7f;}
+p.notice,div.notice,li.notice{background:#00182f;color:white;border:1px solid #007fff;padding:1px;}
+#ents.warning{color:#ff7f7f;}
 small,.small{font-size:80%;}
 .TZW.small{font-size:70%;}
 #exceptions{margin-left:2em;}
@@ -822,33 +761,34 @@ small,.small{font-size:80%;}
 .image-button,.image-button img{width:88px;height:31px;display:inline-block;}
 a.image-button{display:inline-block;border:1px solid #333;font-size:60%;line-height:75%;word-wrap:anywhere;overflow:visible;}
 .image-button img{display:block;}
-.hiddenbutton{border:none;padding:0px;background-color:#00000000;color:#fff;font-size:100%;font-family:"Gamja Flower";text-align:left;}
+.hiddenbutton{border:none;padding:0px;background:#00000000;color:#fff;font-size:100%;font-family:"Gamja Flower";text-align:left;}
 body.sulli-hara .hiddenbutton{color:var(--shp);}
 .artistFrom,.notArtist{font-size:75%;opacity:0.8;}
 .TZW{font-size:75%;opacity:85%;}
 #headerMarquee{display:block;font-size:130%;line-height:60%;padding-top:5px;}
-.amethyst{background:#e7bdff;background:linear-gradient(115deg,#e7bdff 0%,#cb8fff 27%,#f2e7ff 45%,#daa3ff 66%,#a36dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
-.silver{background:#dbdbdb;background:linear-gradient(115deg,#ccc 0%,#dbdbdb 11%,#d5d5d5 15%,#cbcbcb 22%,#cdcdcd 31%,#dbdbdb 34%,#f0f0f0 40%,#eee 43%,#f2f2f2 45%,#e7e7e7 49%,#d5d5d5 63%,#e0e0e0 73%,#dadada 82%,#c1c1c1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
-.diamond{background:#e9fffd;background:linear-gradient(115deg,#e9fffd 0%,#a5fffb 29%,#e8fffd 48%,#c0e7ff 66%,#baf9ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
-.gold{background:#f7cb52;background:linear-gradient(115deg,#c4b763 0%,#fad34c 11%,#f9d34e 15%,#e9cf64 22%,#dec974 31%,#e6d27d 34%,#ffed96 40%,#fff1ad 43%,#fff0a6 45%,#f4e18b 49%,#eecf2c 63%,#f6dd54 73%,#e3ca34 82%,#c8be47 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
-.platinum{background:#e1e9ec;background:linear-gradient(115deg,#e4e9ec 0%,#e4f1f2 12%,#dfe7e9 16%,#d1dbdd 22%,#dae0e2 31%,#d7dcde 34%,#edf2f2 40%,#ecf1f4 43%,#eaf2f2 45%,#e8ebec 49%,#dfe7e8 63%,#ecf1f1 73%,#e6eced 82%,#c7d2d4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
-.sapphire{background:#e5eeff;background:linear-gradient(115deg,#e5eeff 0%,#9a9aff 29%,#f2f3ff 48%,#c8d8fe 66%,#dce3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
-.iridium{background:#dbb6f4;background:linear-gradient(115deg,#e7d5f2 0%,#eee0f9 11%,#e3d5f2 22%,#e9dbf4 39%,#efe4f7 51%,#f5edfb 54%,#e5d4f2 58%,#dcc6eb 68%,#e2d2ec 82%,#e8d1f2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
-.emerald{background:#daffd5;background:linear-gradient(115deg,#daffd5 0%,#94f68d 29%,#e6ffe3 48%,#b5ffb1 66%,#90ee8f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
-.ruby{background:#ffe5e5;background:linear-gradient(115deg,#ffe5e5 0%,#ff8989 29%,#ffe8e8 48%,#ffc0c0 66%,#ffbaba 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
-.spinel{background:#ffcfed;background:linear-gradient(115deg,#ffcfed 0%,#ffa0d0 27%,#fff0fa 45%,#ffe6f7 49%,#ffbad7 66%,#ff96cb 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
-small#bcf{font-size:90%;}
-small#bcf.silver{filter:saturate(1.3) brightness(0.88) contrast(1.07);}
-small#bcf.platinum,small#bcf.diamond{font-size:90%;filter:saturate(1.35) brightness(1.02) contrast(1.01);}
-small#bcf.iridium{font-size:90%;filter:saturate(5) brightness(0.9) contrast(1.13) hue-rotate(335deg);}
-small#bcf.ruby,small#bcf.emerald,small#bcf.sapphire,small#bcf.spinel,small#bcf.amethyst{font-size:90%;filter:saturate(5) brightness(0.9) contrast(1.13) hue-rotate(335deg);}
+.amethyst{background:#e7bdff;background:linear-gradient(115deg,#e7bdff 0%,#cb8fff 27%,#f2e7ff 45%,#daa3ff 66%,#a36dff 100%);}
+.silver{background:#dbdbdb;background:linear-gradient(115deg,#ccc 0%,#dbdbdb 11%,#d5d5d5 15%,#cbcbcb 22%,#cdcdcd 31%,#dbdbdb 34%,#f0f0f0 40%,#eee 43%,#f2f2f2 45%,#e7e7e7 49%,#d5d5d5 63%,#e0e0e0 73%,#dadada 82%,#c1c1c1 100%);}
+.diamond{background:#e9fffd;background:linear-gradient(115deg,#e9fffd 0%,#a5fffb 29%,#e8fffd 48%,#c0e7ff 66%,#baf9ff 100%);}
+.gold{background:#f7cb52;background:linear-gradient(115deg,#c4b763 0%,#fad34c 11%,#f9d34e 15%,#e9cf64 22%,#dec974 31%,#e6d27d 34%,#ffed96 40%,#fff1ad 43%,#fff0a6 45%,#f4e18b 49%,#eecf2c 63%,#f6dd54 73%,#e3ca34 82%,#c8be47 100%);}
+.platinum{background:#e1e9ec;background:linear-gradient(115deg,#e4e9ec 0%,#e4f1f2 12%,#dfe7e9 16%,#d1dbdd 22%,#dae0e2 31%,#d7dcde 34%,#edf2f2 40%,#ecf1f4 43%,#eaf2f2 45%,#e8ebec 49%,#dfe7e8 63%,#ecf1f1 73%,#e6eced 82%,#c7d2d4 100%);}
+.sapphire{background:#e5eeff;background:linear-gradient(115deg,#e5eeff 0%,#9a9aff 29%,#f2f3ff 48%,#c8d8fe 66%,#dce3ff 100%);}
+.iridium{background:#dbb6f4;background:linear-gradient(115deg,#e7d5f2 0%,#eee0f9 11%,#e3d5f2 22%,#e9dbf4 39%,#efe4f7 51%,#f5edfb 54%,#e5d4f2 58%,#dcc6eb 68%,#e2d2ec 82%,#e8d1f2 100%);}
+.emerald{background:#daffd5;background:linear-gradient(115deg,#daffd5 0%,#94f68d 29%,#e6ffe3 48%,#b5ffb1 66%,#90ee8f 100%);}
+.ruby{background:#ffe5e5;background:linear-gradient(115deg,#ffe5e5 0%,#ff8989 29%,#ffe8e8 48%,#ffc0c0 66%,#ffbaba 100%);}
+.spinel{background:#ffcfed;background:linear-gradient(115deg,#ffcfed 0%,#ffa0d0 27%,#fff0fa 45%,#ffe6f7 49%,#ffbad7 66%,#ff96cb 100%);}
+#bcf[class]{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+#bcf{font-size:90%;}
+#bcf.silver{filter:saturate(1.3) brightness(0.88) contrast(1.07);}
+#bcf.platinum,small#bcf.diamond{font-size:90%;filter:saturate(1.35) brightness(1.02) contrast(1.01);}
+#bcf.iridium{font-size:90%;filter:saturate(5) brightness(0.9) contrast(1.13) hue-rotate(335deg);}
+#bcf.ruby,small#bcf.emerald,small#bcf.sapphire,small#bcf.spinel,small#bcf.amethyst{font-size:90%;filter:saturate(5) brightness(0.9) contrast(1.13) hue-rotate(335deg);}
 span.counter{font-family:monospace;font-size:95%;border:1px solid #777;text-align:center;display:inline-block;}
 #ltsS{min-width:6.5em;}
 #ltsD{min-width:5.5em;}
 #ltsW{min-width:4.5em;}
 #ltsY{min-width:3.5em;}
 #mainLinks>a{font-size:110%;}
-.lg{background:linear-gradient(to right,#ff008f 0%,#ff008f 8.32917%,#ffea00 8.37917%,#ffea00 16.7083%,#00bf00 16.7583%,#00bf00 25.0875%,#f46f1f 25.1375%,#f46f1f 33.4667%,#ffa2d2 33.5167%,#ffa2d2 41.8458%,#ea0201 41.8958%,#ea0201 50.225%,#1487ec 50.275%,#1487ec 58.6042%,#962cc4 58.6542%,#962cc4 66.9833%,#800040 67.0333%,#800040 75.3625%,#ffbf7f 75.4125%,#ffbf7f 83.7417%,#30e192 83.7917%,#30e192 92.1208%,#8f8f8f 92.1708%,#8f8f8f 100.5%);color:#fff;border-color:#fff;}
+.lg{background:linear-gradient(to right,#ff006f 0%,#ff006f 8.32917%,#ffea00 8.37917%,#ffea00 16.7083%,#20bf00 16.7583%,#0dbf00 25.0875%,#f2771f 25.1375%,#f2771f 33.4667%,#ffa2d2 33.5167%,#ffa2d2 41.8458%,#ed0202 41.8958%,#ed0202 50.225%,#1487ec 50.275%,#1487ec 58.6042%,#962cc4 58.6542%,#962cc4 66.9833%,#800040 67.0333%,#800040 75.3625%,#ffaf5f 75.4125%,#ffaf5f 83.7417%,#30e192 83.7917%,#30e192 92.1208%,#9e9e9e 92.1708%,#9e9e9e 100.5%);color:#fff;border-color:#fff;}
 [gn]{font-style:italic;position:relative;}
 .bd-idol[gn]{padding-left:0px;padding-right:4px;}
 .bd-idol[gn].black-outline,.bd-idol[gn].white-outline{padding-left:1px;padding-right:4px;}
@@ -865,18 +805,18 @@ details#noticeToggle[open] #ntCol{display:none;}
 		<div id="header">
 			<marquee class="ot12" direction="right" scrolldelay="80" behavior="alternate" id="headerMarquee">helo this is my github page <span>i really love loona and kpop et al.<br/><br/>
 			<script>
-				var marquee=gebi("headerMarquee")
+				var mq=gebi("headerMarquee")
 				if(reduceMotion){
-					var oldMarqueeChildren=marquee.childNodes
+					var oldMarqueeChildren=mq.childNodes
 					var nsh=ce("p")
 					nsh.st("helo this is my github page ")
 					nsh.ac("ot12")
 					nsh.setAttribute("id","headerMarquee")
-					var child=marquee.querySelector("span")
+					var child=mq.querySelector("span")
 					nsh.apc(child)
-					marquee.after(nsh)
-					gebi("header").removeChild(marquee)
-					marquee=nsh
+					mq.after(nsh)
+					gebi("header").removeChild(mq)
+					mq=nsh
 				}
 			</script>
 			</span></marquee>
@@ -888,10 +828,10 @@ details#noticeToggle[open] #ntCol{display:none;}
 			<p id="opening">Welcome to <code>orbit-loona.github.io</code>. This website is mostly for personal miscellanea.</p>
 			<details id="noticeToggle"><summary class="text-outlined">Click to <span id="ntCol">show</span><span id="ntExp">hide</span> notices</summary>
 			<ul>
-				<li class="notice"><p>Loona is 12 and Enhypen is 7. Hybe can go to hell.<br/></p></li>
-				<li class="advisory"><p>I apologize for the length of this text.<br>The international ad-hoc Loona fan union "Loona Union" <a href="https://x.com/unionloona/status/1670628678869606400">announced on Twitter (X)</a> on June 19, 2023 (<span id="betsY">almost 3 years ago</span>) that the formal boycott is ended and so you can stream if you want to <small>(whether to refrain from streaming is now and has long been up to each individual fan or listener's personal freedom of choice)</small>.<br>There have been reports of people threatening or doxxing people who admit to streaming on official platforms, which is <strong>unacceptable and violent harassment</strong> and which I unequivocally condemn.<br><small>To those who choose to continue the desistance of streaming, there is a <a href="https://drive.google.com/drive/folders/15nOtXlSIKYD_anDn7PtDimHiyByzrjFa?usp=share_link">Google Drive folder</a> available with the archives of the MP3 files for songs released under the now-defunct former agency <span red>Blockberry Creative</span> (BBC). In any case, please feel free to stream the new songs released under Modhaus, ATRP, CTD ENM (which is also defunct), Paix Per Mil, MUMW, or PLFIL.</small></p></li> <!-- Levite still sucks though, see https://blog.naver.com/hl2mlb59/223544825861 and its sources https://www.filmmakers.co.kr/board/21645592 and https://blog.naver.com/endingcredit2023/223538324002 and other coverage https://www.dispatch.co.kr/2341301 https://www.mediatoday.co.kr/news/articleView.html?idxno=320048 -->
-				<li class="high-advisory">Remember to do your <a href="https://arab.org/click-to-help/palestine/">daily click for Palestine</a>.</li>
+				<li class="high-advisory">Remember to do your <a href="https://arab.org/click-to-help/palestine/">daily click for Palestine</a>. <!--TODO: put actual details about why what's STILL going on in Palestine is really bad--></li>
 				<li class="high-warning"><div aria-role="paragraph">143 Entertainment's CEO <details style="display: inline;" class="text-outlined"><summary style="display; inline;">(<abbr title="Trigger Warning">TW</abbr>/click to show)</summary><span style="white-space: pre;"> </span><a href="https://www.instagram.com/p/DCrWv4CCHEO/" title="Instagram link, account NOT required to view">sexually assaulted</a> <a href="https://tribune.com.pk/story/2511266/madeins-gaeun-allegedly-sexually-assaulted-by-agency-ceo" title="Express Tribune link, account NOT required to view">Gaeun and released a statement denying the allegations but still blaming Gaeun for it (this incident occurred when Gaeun was 18, which is still a minor under Korean law)</a> and <a href="https://www.instagram.com/p/DCsCnqFpICP/" title="Instagram link, account NOT required to view">placed her on hiatus and threatened the members with fees</a></details> and is thus a dangerous and abusive company for MADEIN. They must be boycotted immediately and absolutely for this.</div></li>
+				<li class="notice"><p>Loona is 12.<br/></p></li>
+				<li class="advisory"><p>I apologize for the length of this text.<br>The international ad-hoc Loona fan union "Loona Union" <a href="https://x.com/unionloona/status/1670628678869606400">announced on Twitter (X)</a> on June 19, 2023 (<span id="betsY">almost 3 years ago</span>) that the formal boycott is ended and so you can stream if you want to <small>(whether to refrain from streaming is now and has long been up to each individual fan or listener's personal freedom of choice)</small>.<br>There have been reports of people threatening or doxxing people who admit to streaming on official platforms, which is <strong>unacceptable and violent harassment</strong> and which I unequivocally condemn.<br><small>To those who choose to continue the desistance of streaming, there is a <a href="https://drive.google.com/drive/folders/15nOtXlSIKYD_anDn7PtDimHiyByzrjFa?usp=share_link">Google Drive folder</a> available with the archives of the MP3 files for songs released under the now-defunct former agency <span red>Blockberry Creative</span> (BBC). In any case, please feel free to stream the new songs released under Modhaus, ATRP, CTD ENM (which is also defunct), Paix Per Mil, MUMW, or PLFIL or any coming releases under Triangle ENM or CHU Entertainment.</small></p></li> <!-- Levite still sucks though, see https://blog.naver.com/hl2mlb59/223544825861 and its sources https://www.filmmakers.co.kr/board/21645592 and https://blog.naver.com/endingcredit2023/223538324002 and other coverage https://www.dispatch.co.kr/2341301 https://www.mediatoday.co.kr/news/articleView.html?idxno=320048 -->
 			</ul></details>
 			<span id="rem">&nbsp;</span>
 			<h1 class="ot12">Pages</h1>
@@ -913,7 +853,7 @@ details#noticeToggle[open] #ntCol{display:none;}
 				</div>
 			<h1 class="ot12">Enjoyed artists</h1>
 				<div id="groupList">
-					<div id="entities"><!--el=entityList, et=entityType, en=entityName-->
+					<div id="ents"><!--el=entityList, et=entityType, en=entityName-->
 						<span class="circle">i have stanned loona for about <span class="counter" id="ltsS">130 million</span> seconds (<span class="counter" id="ltsD">1,501</span> days, <span class="counter" id="ltsW">214</span> weeks), about <span class="counter" id="ltsY">4.11</span> years)</span> <noscript>(Requires JavaScript to update. Last manual update 9/30/2026.)</noscript><br/>
 						<span class="el e1 ot12"><span class="et">Ult</span>: <span en>LOONA</span> <small>+<span en>ARTMS</span>, <span en>Loossemble</span>, <span en>Chuu</span>, <span en>Yves</span></small></span><br/>
 						<span class="el e2"><span class="et">Semi-ult</span>: <span en>Yoon Jin-hee</span> <small>who literally isn't even a singer</small>; <span en>Jang Yoon-jeong</span></span><br/>
@@ -936,14 +876,14 @@ details#noticeToggle[open] #ntCol{display:none;}
 				<div id="groupList">
 					<h2 class="circle">Biases:</h2>
 					<div id="biases">
-						<p><span gn class="bd-idol black-outline lg">LOONA</span>: <span class="bd-idol" style="background-color:#00bf00;color:#fff;">HaSeul</span>, <span class="bd-idol" style="background-color:#f46f1f;color:#fff;">YeoJin</span>, <span class="bd-idol" style="background-color:#ffa2d2;color:#000;">ViVi</span>, <span class="bd-idol" style="background-color:#800040;color:#fff;">Yves</span>, <span class="bd-idol" style="background-color:#962cc4;color:#fff;">Choerry</span>, <span class="bd-idol" style="background-color:#ff008f;color:#fff;">HeeJin</span>; Wreckers: <span class="bd-idol" style="background-color:#ffbf7f;color:#000;">Chuu</span></span></p>
-						<p><span gn class="bd-idol black-outline" style="background:linear-gradient(to right,#000 0%,#000 49.975%,#FF9FFF 50.025%,#FF9FFF 100%);color:#fff;">BlackPink</span>: <span class="bd-idol" style="background-color:#cc6ca9;color:#fff;">Jennie</span><span class="wreckerList">; Wreckers: <span class="bd-idol" style="background-color:#005eff;color:#fff;">Rose'</span></span></p>
-						<p><span gn class="bd-idol" style="background-color:#ee047f;color:#fff;">2NE1</span>: <span class="bd-idol" style="background-color:#e2d989;color:#000;">CL</span></p>
-						<p><span gn class="bd-idol" style="background-color:#f1f1f1;color:#000;">IVE</span>: <span class="bd-idol" style="background-color:#0f0;color:#000;">Rei</span><span class="wreckerList">; Wreckers: <span class="bd-idol black-outline" style="background: linear-gradient(to right,#FF001E 0%,#FF001E 49.975%,#D9598C 50.025%,#D9598C 100%);color:#FFF;">Wonyoung</span></span></p>
-						<p><span gn class="bd-idol" style="background-color:#000;color:#fff;">tripleS</span>: <span class="bd-idol" style="background-color:#1423b4;color:#fff;">SoHyun</span>; Wreckers: <span class="bd-idol" style="background-color:#22aeff;color:#fff;">Yoon SeoYeon</span>, <span class="bd-idol" style="background-color:#53d9be;color:#000;">Jeong HaYeon</span></p>
-						<p><span gn class="bd-idol" style="background-color:#dcb4fb;color:#000;">ILLIT</span>: <span class="bd-idol" style="background-color:#d86d9d;color:#000;">Moka</span></p>
-						<p><span gn class="bd-idol black-outline" style="background:linear-gradient(to right,#f8c596 0%,#f8c596 49.975%,#fc5d9d 50.025%,#fc5d9d 100%);color:#fff;">TWICE</span>: <span class="bd-idol" style="background-color:#fac857;color:#000;">Jihyo</span>, OT9</p>
-						<p><span gn class="bd-idol" style="background-color:#fe4c80;color:#fff;">Girls' Generation</span>: <span class="bd-idol" style="background-color:#d10056;color:#fff;">Jessica*?</span></p>
+						<p><span gn class="bd-idol black-outline lg">LOONA</span>: <span class="bd-idol" style="background:#0dbf00;color:#fff;">HaSeul</span>, <span class="bd-idol" style="background:#f2771f;color:#fff;">YeoJin</span>, <span class="bd-idol" style="background:#ffa2d2;color:#000;">ViVi</span>, <span class="bd-idol" style="background:#800040;color:#fff;">Yves</span>, <span class="bd-idol" style="background:#962cc4;color:#fff;">Choerry</span>, <span class="bd-idol" style="background:#ff006f;color:#fff;">HeeJin</span>; Wreckers: <span class="bd-idol" style="background:#ffaf5f;color:#000;">Chuu</span></span></p>
+						<p><span gn class="bd-idol black-outline" style="background:linear-gradient(to right,#000 0%,#000 49.975%,#FF9FFF 50.025%,#FF9FFF 100%);color:#fff;">BlackPink</span>: <span class="bd-idol" style="background:#cc6ca9;color:#fff;">Jennie</span><span class="wreckerList">; Wreckers: <span class="bd-idol" style="background:#005eff;color:#fff;">Rose'</span></span></p>
+						<p><span gn class="bd-idol" style="background:#ee047f;color:#fff;">2NE1</span>: <span class="bd-idol" style="background:#e2d989;color:#000;">CL</span></p>
+						<p><span gn class="bd-idol" style="background:#f1f1f1;color:#000;">IVE</span>: <span class="bd-idol" style="background:#0f0;color:#000;">Rei</span><span class="wreckerList">; Wreckers: <span class="bd-idol black-outline" style="background: linear-gradient(to right,#FF001E 0%,#FF001E 49.975%,#D9598C 50.025%,#D9598C 100%);color:#FFF;">Wonyoung</span></span></p>
+						<p><span gn class="bd-idol" style="background:#000;color:#fff;">tripleS</span>: <span class="bd-idol" style="background:#1423b4;color:#fff;">SoHyun</span>; Wreckers: <span class="bd-idol" style="background:#22aeff;color:#fff;">Yoon SeoYeon</span>, <span class="bd-idol" style="background:#53d9be;color:#000;">Jeong HaYeon</span></p>
+						<p><span gn class="bd-idol" style="background:#dcb4fb;color:#000;">ILLIT</span>: <span class="bd-idol" style="background:#d86d9d;color:#000;">Moka</span></p>
+						<p><span gn class="bd-idol black-outline" style="background:linear-gradient(to right,#f8c596 0%,#f8c596 49.975%,#fc5d9d 50.025%,#fc5d9d 100%);color:#fff;">TWICE</span>: <span class="bd-idol" style="background:#fac857;color:#000;">Jihyo</span>, OT9</p>
+						<p><span gn class="bd-idol" style="background:#fe4c80;color:#fff;">Girls' Generation</span>: <span class="bd-idol" style="background:#d10056;color:#fff;">Jessica*?</span></p>
 						<p><span gn class="bd-idol black-outline" style="background: linear-gradient(to right, #7f00ff 0%, #7f00ff 33.3167%, blue 33.3667%, blue 66.6833%, red 66.7333%, red 100.05%); color: #fff;">VIVIZ</span>: <span class="bd-idol black-outline" style="background: linear-gradient(to right, #ff6090 0%, #ff6090 49.975%, #7f00ff 50.025%, #7f00ff 100%); color: #fff;">Eunha</span></p>
 						<p><span gn class="bd-idol black-outline" style="background: linear-gradient(to right, #F0CCCA 0%, #F0CCCA 50%, #95A7CD 50%, #95A7CD 100%); color: #fff;">Seventeen</span>: <span class="bd-idol" style="background-color: #E6E6E6; color: #000;">Seungkwan</span></p>
 						<p><span gn class="bd-idol black-outline" style="background-color: #E6E6E6; color: #fff;">Rescene</span>: <span class="bd-idol" style="background-color: #f27e7e; color: #000;">Zena</span></p>
@@ -953,55 +893,41 @@ details#noticeToggle[open] #ntCol{display:none;}
 					<span class="yeojin">I additionally condemn all antis; akgaes <em>(with a notable mention of SKZ, Kep1er member, LSF Sakura, or Kep1er-akgae Madein antis; this does not apply to member solo stans as long as they do not hate a group's other members)</em></span><br/>
 				</div>
 				<h2 class="circle">88x31 buttons:</h2>
-					<a href="https://viian.neocities.org" class="image-button" style="border-color:#a5a;background-color:#f8f;color:#504;"><img src="bin/viian.png" title="viian.neocities.org 88x31 button" alt="[https://viian.neocities.org/]"/></a> <a href="https://R74n.com" class="image-button" style="border-color:#222;background-color:#333;color:#0ff;"><img src="bin/R74n.png" title="R74n.com 88x31 button" alt="[https://R74n.com/]"></a> <a href="https://orbit-loona.github.io/" class="image-button" style="border-color:#242424;background-color:#444;color:#fbf;"><img src="bin/forever-12.png" title="orbit-loona.github.io 88x31 button" alt="[https://orbit-loona.github.io/]"></a>
+					<a href="https://viian.neocities.org" class="image-button" style="border-color:#a5a;background:#f8f;color:#504;"><img src="bin/viian.png" title="viian.neocities.org 88x31 button" alt="[https://viian.neocities.org/]"/></a> <a href="https://R74n.com" class="image-button" style="border-color:#222;background:#333;color:#0ff;"><img src="bin/R74n.png" title="R74n.com 88x31 button" alt="[https://R74n.com/]"></a> <a href="https://orbit-loona.github.io/" class="image-button" style="border-color:#242424;background:#444;color:#fbf;"><img src="bin/forever-12.png" title="orbit-loona.github.io 88x31 button" alt="[https://orbit-loona.github.io/]"></a>
 			<br/>
 			<button class="hiddenbutton blink" onclick="dumbBruh();countBruh();">this page would be even more obnoxious if we still had &lt;blink&gt; tags</span><small id="bcf" style="display:none;"> (Bruhhed <span id="bruhCount">0</span> time<span id="bruhsPlural">s</span>)</small><br/>
 		</div>
 		<script>
-			_style=d.getElementsByTagName("head")[0].querySelector("style")
-			//Eternally in loving memory
-			var r=[]
-			var rL=R[dm()]??[];var rK=R[dm(1)]??[]
-			rL.forEach(function(x){x.dm??="local";if(x.dm=="kst"){x.dm="both"}})
-			rK.forEach(function(x){x.dm??="kst";if(x.dm=="local"){x.dm="both"}})
-			if(rL.length>0){r=r.concat(rL)}
-			if(rK.length>0){r=r.concat(rK)}
-			var remText=gebi("rem")
-			if(r.length>0){
-				rem.st("")
-				var ilmo=ce("span");ilmo.st("In loving memory of ")
-				remText.apc(ilmo)
-				for(var i=0;i<r.length;i++){
-					var D=r[i]
-					var noCommaJ=D.length-1
-					var andJ=D.length-2
-					if(D.cn){d.body.ac(D.cn)}
-					if(D.s){_style.textContent+=D.s}
-					var n=ce("em")
-					n.ac("rem-idol")
-					n.st(D.e)
-					remText.apc(n)
-					if(D.dm&&(D.dm!=="both")){
-						var tzs=ce("span")
-						tzs.ac("small","TZW")
-						var ftz=D.dm
-						if(ftz&&ftz!=="local"){ftz=ftz.toUpperCase()}else{ftz="local time"}
-						tzs.st(` (${ftz})`)
-						n.apc(tzs)
-					}
-					if(i<r.length-1){
-						if(r.length==2){
-							remText.apc(ctn(" and "))
-						}else{
-							if(i==r.length-2){
-								remText.apc(ctn(", and "))
-							}else{
-								remText.apc(ctn(", "))
-							}
-						}
-					}
-				}
-			}
+_style=d.getElementsByTagName("head")[0].querySelector("style")
+//Eternally in loving memory
+var r=[]
+var rL=R[dm()]??[];var rK=R[dm(1)]??[]
+rL.forEach(function(x){x.dm??="local";if(x.dm=="kst"){x.dm="both"}})
+rK.forEach(function(x){x.dm??="kst";if(x.dm=="local"){x.dm="both"}})
+if(rL[l]>0){r=r.concat(rL)}
+if(rK[l]>0){r=r.concat(rK)}
+var remText=gebi("rem")
+if(r[l]>0){
+	rem.st("")
+	var ilmo=ce("span");ilmo.st("In loving memory of ")
+	remText.apc(ilmo)
+	for(var i=0;i<r[l];i++){
+		var D=r[i];var noCommaJ=D[l]-1
+		var andJ=D[l]-2;if(D.cn){d.body.ac(D.cn)}
+		if(D.s){_style.textContent+=D.s}
+		var n=ce("em");n.ac("rem-idol");n.st(D.e);remText.apc(n)
+		if(D.dm&&(D.dm!=="both")){
+			var tzs=ce("span")
+			tzs.ac("small","TZW")
+			var ftz=D.dm
+			if(ftz&&ftz!=="local"){ftz=ftz.toUpperCase()}else{ftz="local time"}
+			tzs.st(` (${ftz})`)
+			n.apc(tzs)
+		}
+		if(i<r[l]-1){ if(r[l]==2){ remText.apc(ctn(" and ")) }
+		else{ if(i==r[l]-2){ remText.apc(ctn(", and ")) }else{ remText.apc(ctn(", ")) } } }
+	}
+}
 		</script>
 	</body>
 </html>
